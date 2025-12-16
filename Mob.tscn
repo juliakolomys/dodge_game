@@ -1,0 +1,44 @@
+[gd_scene load_steps=6 format=3 uid="uid://wew3cl5oklxh"]
+
+[ext_resource type="Script" uid="uid://d3hg41e6aohpa" path="res://Mob.gd" id="1_hcghy"]
+[ext_resource type="Texture2D" uid="uid://beptnyjdyyodx" path="res://pics/Picsart_25-12-15_15-40-40-843.png" id="2_6frnq"]
+[ext_resource type="Texture2D" uid="uid://rq7tqyi4t4vc" path="res://pics/Picsart_25-12-15_15-40-40-842.png" id="3_gguu4"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sdkhj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_6frnq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_gguu4")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_83050"]
+radius = 38.21618
+height = 96.0
+
+[node name="Mob" type="RigidBody2D" groups=["mobs"]]
+collision_mask = 0
+gravity_scale = 0.0
+script = ExtResource("1_hcghy")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.15, 0.15)
+sprite_frames = SubResource("SpriteFrames_sdkhj")
+animation = &"fly"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-5, 0)
+rotation = 1.5708
+skew = 0.21293017
+shape = SubResource("CapsuleShape2D_83050")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+rect = Rect2(-50, -40, 100, 80)
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

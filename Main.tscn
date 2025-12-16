@@ -1,0 +1,46 @@
+[gd_scene load_steps=4 format=3 uid="uid://dutixcolhg2km"]
+
+[ext_resource type="Script" uid="uid://clp46ii6jugun" path="res://Main.gd" id="1_g4rli"]
+[ext_resource type="PackedScene" uid="uid://da6e32qdgnxgm" path="res://Player.tscn" id="2_ij0mb"]
+
+[sub_resource type="Curve2D" id="Curve2D_3tnfr"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 480, 0, 0, 0, 0, 0, 480, 720, 0, 0, 0, 0, 0, 720, 0, 0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[node name="Main" type="Node"]
+script = ExtResource("1_g4rli")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.35067567, 0.00077981444, 0.5026483, 1)
+
+[node name="MobPath" type="Path2D" parent="."]
+curve = SubResource("Curve2D_3tnfr")
+
+[node name="MobSpawnLocation" type="PathFollow2D" parent="MobPath"]
+position = Vector2(400.00598, 0)
+progress = 400.0
+
+[node name="MobTimer" type="Timer" parent="."]
+wait_time = 0.25
+
+[node name="Player" parent="." instance=ExtResource("2_ij0mb")]
+position = Vector2(-80, 80)
+
+[node name="ScoreTimer" type="Timer" parent="."]
+
+[node name="StartTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="StartPosition" type="Marker2D" parent="."]
+position = Vector2(240, 320)
+
+[connection signal="timeout" from="MobTimer" to="." method="_on_mob_timer_timeout"]
+[connection signal="hit" from="Player" to="." method="game_over"]
+[connection signal="timeout" from="ScoreTimer" to="." method="_on_score_timer_timeout"]

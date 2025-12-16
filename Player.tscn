@@ -1,0 +1,54 @@
+[gd_scene load_steps=6 format=3 uid="uid://da6e32qdgnxgm"]
+
+[ext_resource type="Script" uid="uid://7ehl0j7k7n4y" path="res://Player.gd" id="1_s45jr"]
+[ext_resource type="Texture2D" uid="uid://bxjq0efxi5m33" path="res://pics/Picsart_25-12-15_14-25-22-255.png" id="4_cxr5p"]
+[ext_resource type="Texture2D" uid="uid://0qtj4cfscx3r" path="res://pics/Picsart_25-12-15_14-17-12-546.png" id="5_tdg3f"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n5osq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_tdg3f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_cxr5p")
+}],
+"loop": true,
+"name": &"right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_cxr5p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_tdg3f")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": true,
+"name": &"up",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cxr5p"]
+radius = 39.71266
+height = 122.008194
+
+[node name="Player" type="Area2D"]
+script = ExtResource("1_s45jr")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.85, 0.85)
+sprite_frames = SubResource("SpriteFrames_n5osq")
+animation = &"up"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-3.9999995, -7)
+rotation = -0.37524578
+scale = Vector2(0.7, 0.7)
+skew = -0.20594884
+shape = SubResource("CapsuleShape2D_cxr5p")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
